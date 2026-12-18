@@ -12,9 +12,12 @@ vim.call('plug#begin')
  
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'nvim-tree/nvim-web-devicons'
+Plug 'goolord/alpha-nvim'
 
 vim.call('plug#end')
 
 require('config.options')
 require('config.mappings')
+
 require('plugins.lualine')
+require('plugins.alpha')
