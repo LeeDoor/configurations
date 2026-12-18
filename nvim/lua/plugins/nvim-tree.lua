@@ -20,6 +20,15 @@
       vim.keymap.set("n", "E", function()
         vim.cmd.wincmd("p")
       end, { buffer = bufnr, desc = "Focus previous editor window" })
+
+      vim.keymap.set("n", "<CR>", function()
+        local node = api.tree.get_node_under_cursor()
+        if node and (node.type == "directory" or (node.type == "link" and node.fs_stat_target and node.fs_stat_target.type == "directory")) then
+          api.tree.change_root_to_node(node)
+        else
+          api.node.open.edit()
+        end
+      end, { buffer = bufnr, desc = "Enter directory or open file" })
     end,
     sort = {
       sorter = "case_sensitive",
