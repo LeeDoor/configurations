@@ -15,6 +15,7 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'goolord/alpha-nvim'
 Plug 'meanderingprogrammer/render-markdown.nvim'
 Plug 'nvim-tree/nvim-tree.lua'
+Plug 'ibhagwan/fzf-lua'
 
 vim.call('plug#end')
 
@@ -25,4 +26,4 @@ require('plugins.lualine')
 require('plugins.alpha')
 require('plugins.render-markdown')
 require('plugins.nvim-tree')
-
+require('plugins.fzf-lua')
