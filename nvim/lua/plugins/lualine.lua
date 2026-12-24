@@ -1,47 +1,56 @@
 local mode_colors = {
-  n = '#ff964f', -- Normal
-  i = '#7fc6d7', -- Insert
-  v = '#c9a0dc', -- Visual
-  V = '#b184c8', -- Visual line
-  ['\22'] = '#a276ba', -- Visual block
-  default = '#a276ba',
+  n = '#fe8019',
+  i = '#83a598',
+  v = '#d3869b',
+  V = '#b16286',
+  ['\22'] = '#b16286',
+  default = '#b16286',
+}
+
+local gruvbox = {
+  bg = '#282828',
+  bg1 = '#3c3836',
+  bg2 = '#504945',
+  fg = '#ebdbb2',
+  gray = '#a89984',
+  gray_dim = '#928374',
 }
 
 local statusline_theme = {
   normal = {
-    a = { fg = '#cdd6f4', bg = '#313244', gui = 'bold' },
-    b = { fg = '#a6adc8', bg = '#313244', gui = 'bold' },
-    c = { fg = '#7f849c', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold' },
+    b = { fg = gruvbox.gray, bg = gruvbox.bg1, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
   insert = {
-    a = { fg = '#cdd6f4', bg = '#313244', gui = 'bold' },
-    b = { fg = '#a6adc8', bg = '#313244', gui = 'bold' },
-    c = { fg = '#7f849c', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold' },
+    b = { fg = gruvbox.gray, bg = gruvbox.bg1, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
   visual = {
-    a = { fg = '#cdd6f4', bg = '#313244', gui = 'bold' },
-    b = { fg = '#a6adc8', bg = '#313244', gui = 'bold' },
-    c = { fg = '#7f849c', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold' },
+    b = { fg = gruvbox.gray, bg = gruvbox.bg1, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
   replace = {
-    a = { fg = '#cdd6f4', bg = '#313244', gui = 'bold' },
-    b = { fg = '#a6adc8', bg = '#313244', gui = 'bold' },
-    c = { fg = '#7f849c', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold' },
+    b = { fg = gruvbox.gray, bg = gruvbox.bg1, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
   command = {
-    a = { fg = '#cdd6f4', bg = '#313244', gui = 'bold' },
-    b = { fg = '#a6adc8', bg = '#313244', gui = 'bold' },
-    c = { fg = '#7f849c', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold' },
+    b = { fg = gruvbox.gray, bg = gruvbox.bg1, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
   inactive = {
-    a = { fg = '#6c7086', bg = '#1e1e2e', gui = 'bold' },
-    b = { fg = '#6c7086', bg = '#1e1e2e', gui = 'bold' },
-    c = { fg = '#6c7086', bg = '#1e1e2e', gui = 'bold' },
+    a = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
+    b = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
+    c = { fg = gruvbox.gray_dim, bg = gruvbox.bg, gui = 'bold' },
   },
 }
 
-local function getPath() 
-	return vim.api.nvim_buf_get_name(0)
+local function getPath()
+  return vim.api.nvim_buf_get_name(0)
 end
 
 require('lualine').setup {
@@ -62,7 +71,7 @@ require('lualine').setup {
       statusline = 1000,
       tabline = 1000,
       winbar = 1000,
-      refresh_time = 16, -- ~60fps
+      refresh_time = 16,
       events = {
         'WinEnter',
         'BufEnter',
@@ -78,28 +87,28 @@ require('lualine').setup {
     }
   },
   sections = {
-    lualine_a = { 
-	{
-		'mode', 
-		color = function()
-			return {
-				fg = mode_colors[vim.fn.mode(1)] or mode_colors.default,
-				bg = '#313244',
-				gui = 'bold',
-			}
-		end,
-    	}
+    lualine_a = {
+      {
+        'mode',
+        color = function()
+          return {
+            fg = mode_colors[vim.fn.mode(1)] or mode_colors.default,
+            bg = gruvbox.bg1,
+            gui = 'bold',
+          }
+        end,
+      }
     },
     lualine_b = {
       {
         getPath,
-        color = { fg = '#a6adc8', bg = '#313244', gui = 'bold,italic' },
+        color = { fg = gruvbox.fg, bg = gruvbox.bg1, gui = 'bold,italic' },
       },
     },
     lualine_c = {},
     lualine_x = {},
     lualine_y = {},
-    lualine_z = {'location'}
+    lualine_z = { 'location' }
   },
   inactive_sections = {
     lualine_a = {},

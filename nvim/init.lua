@@ -9,7 +9,6 @@ local vim = vim
 local Plug = vim.fn['plug#']
 
 vim.call('plug#begin')
- 
 
 Plug('ellisonleao/gruvbox.nvim', { ['as'] = 'gruvbox' }) 
 Plug 'nvim-lualine/lualine.nvim'
@@ -23,6 +22,7 @@ vim.call('plug#end')
 
 require('config.options')
 require('config.mappings')
+require('config.colorscheme')
 
 require('plugins.lualine')
 require('plugins.alpha')
