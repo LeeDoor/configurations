@@ -30,3 +30,5 @@ end
 vim.diagnostic.config({
 	signs = false,
 })
+
+vim.o.autowriteall = true
