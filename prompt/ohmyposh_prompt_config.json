@@ -1,12 +1,20 @@
 {
     "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
     "palette": {
-        "os": "#a5adce",
-        "text": "#c6d0f5",
-        "pink": "#f4b8e4",
-        "lavender": "#babbf1",
-        "blue": "#8caaee",
-        "overlay0": "#737994"
+        "os": "#fabd2f",
+        "text": "#ebdbb2",
+        "pink": "#d3869b",
+        "lavender": "#fe8019",
+        "blue": "#83a598",
+        "overlay0": "#928374",
+        "green": "#b8bb26",
+        "red": "#fb4934",
+        "yellow": "#fabd2f",
+        "aqua": "#8ec07c",
+        "purple": "#d3869b",
+        "bg": "#282828",
+        "bg1": "#3c3836",
+        "bg2": "#504945"
     },
     "blocks": [
         {
@@ -20,14 +28,14 @@
                 },
                 {
                     "foreground_templates": [
-                        "{{ if gt .Code 0 }}p:pink{{ else }}p:blue{{ end }}"
+                        "{{ if gt .Code 0 }}p:red{{ else }}p:blue{{ end }}"
                     ],
                     "style": "plain",
                     "template": "{{ .UserName }}@{{ .HostName }} ",
                     "type": "session"
                 },
                 {
-                    "foreground": "p:pink",
+                    "foreground": "p:orange",
                     "options": {
                         "folder_icon": "..\ue5fe..",
                         "home_icon": "~",
@@ -38,7 +46,7 @@
                     "type": "path"
                 },
                 {
-                    "foreground": "p:lavender",
+                    "foreground": "p:green",
                     "options": {
                         "branch_icon": "\ue725 ",
                         "cherry_pick_icon": "\ue29b ",
