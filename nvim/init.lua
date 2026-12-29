@@ -16,7 +16,8 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'goolord/alpha-nvim'
 Plug 'meanderingprogrammer/render-markdown.nvim'
 Plug 'nvim-tree/nvim-tree.lua'
-Plug 'ibhagwan/fzf-lua'
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim'
 Plug 'neovim/nvim-lspconfig'
 Plug 'folke/which-key.nvim'
 
@@ -30,7 +31,7 @@ require('plugins.lualine')
 require('plugins.alpha')
 require('plugins.render-markdown')
 require('plugins.nvim-tree')
-require('plugins.fzf-lua')
+require('plugins.telescope')
 require('plugins.lsp')
 require('plugins.which-key')
 
