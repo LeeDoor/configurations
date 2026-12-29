@@ -18,6 +18,13 @@ require('which-key').add({
 	{ '<leader>g', group = 'search' },
 	{ '<leader>c', group = 'clang' },
 	{ '<leader>cf', desc = 'Format buffer with clang-format' },
+	{ '<leader>b', group = 'buffers' },
+	{ '<leader>bo', desc = 'Close other tabs' },
+	{ '<leader>bp', desc = 'Pin or unpin tab' },
+	{ '<leader>bP', desc = 'Close all unpinned tabs' },
+	{ '<leader>bj', desc = 'Jump to tab by key' },
+	{ '<leader>bH', desc = 'Move tab left' },
+	{ '<leader>bL', desc = 'Move tab right' },
 	{ '<leader>l', group = 'LSP' },
 	{ '<leader>q', group = 'quit' },
 })

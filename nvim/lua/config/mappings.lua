@@ -8,7 +8,7 @@ vim.g.maplocalleader = " "
 
 map('n', '<leader>qq', '<Cmd>wa<CR><Cmd>qa<CR>')
 map('n', '<Esc>', '<Cmd>noh<CR>')
-map('n', 'q', '<Cmd>q<CR>')
+map('n', 'q', '<Cmd>BufferClose<CR>')
 map('n', 'yf', function()
 	vim.fn.setreg('+', vim.fn.expand('%:t'))
 end)
@@ -30,6 +30,15 @@ end, { noremap = true, silent = true, desc = 'Find files' })
 map('n', '<leader>g', function()
 	require('telescope.builtin').live_grep()
 end)
+
+vim.keymap.set('n', '<C-h>', '<Cmd>BufferPrevious<CR>', { silent = true, desc = 'Previous tab' })
+vim.keymap.set('n', '<C-l>', '<Cmd>BufferNext<CR>', { silent = true, desc = 'Next tab' })
+vim.keymap.set('n', '<leader>bo', '<Cmd>BufferCloseAllButCurrent<CR>', { silent = true, desc = 'Close other tabs' })
+vim.keymap.set('n', '<leader>bp', '<Cmd>BufferPin<CR>', { silent = true, desc = 'Pin or unpin tab' })
+vim.keymap.set('n', '<leader>bP', '<Cmd>BufferCloseAllButPinned<CR>', { silent = true, desc = 'Close all unpinned tabs' })
+vim.keymap.set('n', '<leader>bj', '<Cmd>BufferPick<CR>', { silent = true, desc = 'Jump to tab by key' })
+vim.keymap.set('n', '<leader>bH', '<Cmd>BufferMovePrevious<CR>', { silent = true, desc = 'Move tab left' })
+vim.keymap.set('n', '<leader>bL', '<Cmd>BufferMoveNext<CR>', { silent = true, desc = 'Move tab right' })
 
 -- LSP actions are buffer-local and are installed only after a server attaches.
 local clangd_format_group = vim.api.nvim_create_augroup('clangd_format_on_save', { clear = true })

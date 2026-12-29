@@ -13,6 +13,7 @@ vim.call('plug#begin')
 Plug('ellisonleao/gruvbox.nvim', { ['as'] = 'gruvbox' }) 
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'nvim-tree/nvim-web-devicons'
+Plug 'romgrk/barbar.nvim'
 Plug 'goolord/alpha-nvim'
 Plug 'meanderingprogrammer/render-markdown.nvim'
 Plug 'nvim-tree/nvim-tree.lua'
@@ -28,6 +29,7 @@ require('config.mappings')
 require('config.colorscheme')
 
 require('plugins.lualine')
+require('plugins.barbar')
 require('plugins.alpha')
 require('plugins.render-markdown')
 require('plugins.nvim-tree')
