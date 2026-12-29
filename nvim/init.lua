@@ -17,6 +17,8 @@ Plug 'goolord/alpha-nvim'
 Plug 'meanderingprogrammer/render-markdown.nvim'
 Plug 'nvim-tree/nvim-tree.lua'
 Plug 'ibhagwan/fzf-lua'
+Plug 'neovim/nvim-lspconfig'
+Plug 'folke/which-key.nvim'
 
 vim.call('plug#end')
 
@@ -29,3 +31,7 @@ require('plugins.alpha')
 require('plugins.render-markdown')
 require('plugins.nvim-tree')
 require('plugins.fzf-lua')
+require('plugins.lsp')
+require('plugins.which-key')
+
+
